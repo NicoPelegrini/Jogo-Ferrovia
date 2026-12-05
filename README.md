@@ -1,49 +1,39 @@
-# Jogo-Ferrovia
-**Trabalho de Estrutura de Dados (ADT, Circular Queue, Stack)**
+# Ferrovia de Carga
+Jogo de estratégia por turnos para terminal, desenvolvido em C++ como **trabalho acadêmico de Estrutura de Dados**.
 
+# Sobre o jogo
+De 2 a 4 maquinistas disputam entregas ferroviárias. Cada jogador administra um trem, compra cargas de um depósito comum e escolhe como organizar e entregar os vagões. O objetivo é alcançar 20 pontos e concluir a rota antes dos demais.
 
-Em uma malha ferroviária, de 2 a 4 maquinistas disputam contratos de entrega. Cada maquinista monta
-um trem: os vagões são engatados no fim, e só o vagão da frente pode ser desengatado para entrega. As
-cargas saem de um depósito comum, onde os contêineres ficam empilhados, e as cargas entregues ou
-rejeitadas vão para o pátio de manobras, de onde um guindaste pode resgatá-las. Quem completa 20
-pontos conclui a sua rota; a partida termina quando resta apenas um maquinista.
+Uma partida começa com três cargas no trem de cada maquinista. A cada turno, o jogador compra uma carga. Se o trem já tiver cinco vagões, a carga vai para o pátio; caso contrário, o jogador pode engatá-la ou descartá-la. Depois, pode entregar o vagão da frente ou manobrar o trem, movendo esse vagão para o fim.
 
-Para o Trabalho foi implementado esse jogo em C++, usando os TADs Pilha e Fila estáticos
-(implementados com vetor; a Fila é circular) definidos nos arquivos fornecidos pelo **Prof. Felipe Carvalho Pellison**.
+**Tipos de carga:**
+- CARGA: concede de 1 a 6 pontos. O valor dobra quando o destino coincide com o destino da carga no topo do pátio.
+- DESVIO: inverte a ordem dos próximos maquinistas.
+- DESCARRILAMENTO: move para o pátio o vagão da frente do próximo maquinista.
+- GUINDASTE: resgata a carga do topo do pátio e a coloca no fim do trem atual.
+Quando um maquinista alcança 20 pontos, conclui a rota e recebe sua colocação. A partida termina quando resta apenas um maquinista na fila de turnos; o programa mostra a classificação e permite iniciar outra partida.
 
-**Arquivos fornecidos:**
-pilha.h e fila.h: interfaces dos TADs Pilha (estática) e Fila (estática e circular) de inteiros, com
-capacidade de 40 itens (CAPACIDADE). 
-cargas.csv: 40 cargas, uma por linha, com cabeçalho. Campos separados por ponto e vírgula (;), fim
-de linha LF, sem acentos.
+# Estruturas de dados
+- Pilha estática: usada para o depósito e o pátio de manobras.
+- Fila circular estática: usada para os trens dos maquinistas e para a ordem dos turnos.
+- Catálogo: vetor de 40 registros. As estruturas armazenam os IDs das cargas, e o catálogo guarda nome, destino, valor e tipo.
+O arquivo cargas.csv deve ter 40 cargas: 28 do tipo CARGA e 4 de cada tipo especial. O programa valida os campos e essa composição ao iniciar.
 
-**Preparação da partida:**
-1. Ler o cargas.csv para o catálogo (uma única vez, ao iniciar o programa).
-2. Pedir o número de maquinistas (2 a 4) e o nome de cada um.
-3. Embaralhar os 40 IDs e empilhá-los no depósito.
-4. Cada maquinista, na ordem de cadastro, recebe 3 cargas: desempilhadas do depósito e enfileiradas no
-seu trem.
-5. A ordem de turnos começa pela ordem de cadastro.
+# Compilar e executar
+É necessário um compilador C++ com suporte a C++11 ou superior. No terminal, dentro da pasta do projeto:
+g++ -std=c++11 driver.cpp fila.cpp pilha.cpp -o ferrovia
+./ferrovia
+No Windows, o executável pode ser gerado e iniciado assim:
+g++ -std=c++11 driver.cpp fila.cpp pilha.cpp -o ferrovia.exe
+.\ferrovia.exe
+Execute o programa a partir da pasta que contém cargas.csv, pois o jogo procura esse arquivo pelo nome relativo.
 
-**O turno:**
-O maquinista da vez é retirado da frente da ordem de turnos. Durante o turno, o próximo maquinista é
-quem está na frente da ordem de turnos.
-**1.** Exibição. Mostrar o estado do jogo (ver a seção Exibição).
-**2.** Compra. Se o depósito estiver vazio, reembaralhar o pátio (ver a seção Reembaralhamento).
-Desempilhar uma carga do depósito e mostrá-la:
-- se o trem tiver 5 vagões, a carga comprada vai obrigatoriamente para o pátio;
-- senão, o jogador escolhe engatar (enfileirar no seu trem) ou descartar (empilhar no pátio).
-**3.** Ação. Se o trem estiver vazio, o turno passa. Senão, o jogador escolhe:
-- Entregar: desenfileirar o vagão da frente e aplicar o efeito da carga (tabela abaixo);
-- Manobrar: o vagão da frente vai para o fim do próprio trem;
-- Encerrar a partida: volta ao menu principal.
-**4.** Fim do turno. Se não concluiu a rota, o maquinista da vez volta ao fim da ordem de turnos
+# Arquivos
+- driver.cpp: regras do jogo, leitura do catálogo, menus, turnos e exibição.
+- fila.h e fila.cpp: interface e implementação da fila circular.
+- pilha.h e pilha.cpp: interface e implementação da pilha.
+- cargas.csv: catálogo inicial de cargas.
+As interfaces fila.h e pilha.h foram fornecidas no enunciado do trabalho; suas implementações estão em fila.cpp e pilha.cpp.
 
-**Conclusão de rota e fim da partida:**
-- Ao chegar a 20 pontos ou mais, o maquinista da vez conclui a rota: recebe a próxima colocação (1º,
-2º, ...), os vagões do seu trem vão para o pátio, da frente para o fim, e ele não volta à ordem de turnos.
-Só depois a carga entregue vai para o pátio, ficando por cima dos vagões do trem dele.
-- Quando restar um único maquinista na ordem de turnos, ele recebe a última colocação e a partida
-termina. O programa mostra a classificação e volta ao menu principal.
-
-
+# Créditos
+Trabalho acadêmico de Estrutura de Dados, Grupo 08, 2026. Desenvolvido em grupo por Nicolly Pelegrini e Júlia Merschbacher.
