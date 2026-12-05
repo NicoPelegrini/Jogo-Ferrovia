@@ -21,12 +21,18 @@ O arquivo cargas.csv deve ter 40 cargas: 28 do tipo CARGA e 4 de cada tipo espec
 
 # Compilar e executar
 É necessário um compilador C++ com suporte a C++11 ou superior. No terminal, dentro da pasta do projeto:
+
 g++ -std=c++11 driver.cpp fila.cpp pilha.cpp -o ferrovia
+
 ./ferrovia
 
+
 No Windows, o executável pode ser gerado e iniciado assim:
+
 g++ -std=c++11 driver.cpp fila.cpp pilha.cpp -o ferrovia.exe
+
 .\ferrovia.exe
+
 Execute o programa a partir da pasta que contém cargas.csv, pois o jogo procura esse arquivo pelo nome relativo.
 
 # Arquivos
@@ -34,7 +40,8 @@ Execute o programa a partir da pasta que contém cargas.csv, pois o jogo procura
 - fila.h e fila.cpp: interface e implementação da fila circular.
 - pilha.h e pilha.cpp: interface e implementação da pilha.
 - cargas.csv: catálogo inicial de cargas.
+
 As interfaces fila.h e pilha.h foram fornecidas no enunciado do trabalho; suas implementações estão em fila.cpp e pilha.cpp.
 
 # Créditos
-Trabalho acadêmico de Estrutura de Dados, Grupo 08, 2026. Desenvolvido em grupo por Nicolly Pelegrini e Júlia Merschbacher.
+Trabalho acadêmico em grupo desenvolvido por Nicolly Pelegrini e Júlia Merschbacher.
