@@ -23,6 +23,7 @@ O arquivo cargas.csv deve ter 40 cargas: 28 do tipo CARGA e 4 de cada tipo espec
 É necessário um compilador C++ com suporte a C++11 ou superior. No terminal, dentro da pasta do projeto:
 g++ -std=c++11 driver.cpp fila.cpp pilha.cpp -o ferrovia
 ./ferrovia
+
 No Windows, o executável pode ser gerado e iniciado assim:
 g++ -std=c++11 driver.cpp fila.cpp pilha.cpp -o ferrovia.exe
 .\ferrovia.exe
